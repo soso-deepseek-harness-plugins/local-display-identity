@@ -296,8 +296,15 @@ fi
 
 step "准备浅克隆"
 mkdir -p "$(dirname "$WORKDIR")"
-if [ ! -d "$WORKDIR/.git" ]; then
-  gh repo clone "$FORK" "$WORKDIR" -- --depth=1 >/dev/null
+# 上次中断会留下没有 HEAD/config 的 .git 目录。只看目录在不在会跳过克隆，
+# 下一步 fetch 就报 not a git repository。
+if ! git -C "$WORKDIR" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  case "$WORKDIR" in
+    "${TMPDIR:-/tmp}"/*|/tmp/*) rm -rf "$WORKDIR" ;;
+    *) die "工作目录不是可用的 git 仓库，且不在临时目录里，拒绝删除：$WORKDIR" ;;
+  esac
+  echo "克隆 ${FORK} (--depth=1)"
+  gh repo clone "$FORK" "$WORKDIR" -- --depth=1
 fi
 git -C "$WORKDIR" fetch --quiet --depth=1 origin main
 git -C "$WORKDIR" checkout --quiet -B "$BRANCH" FETCH_HEAD

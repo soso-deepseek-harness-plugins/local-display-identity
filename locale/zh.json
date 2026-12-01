@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "title": "展示身份",
+    "description": "在侧栏和账号卡上显示本机昵称和头像。"
+  },
+  "nav": "展示身份",
+  "intro": "本机界面用这里的昵称和头像代替真实资料。平台页面、余额和登录状态保持不变。",
+  "enabled": "使用展示身份",
+  "name": "昵称",
+  "nameInvalid": "昵称去掉首尾空白后须为 1–32 个字符，且不能换行。",
+  "nameRequired": "请先填写昵称。",
+  "avatar": "头像",
+  "avatarHint": "仅接受 PNG、JPEG、WebP，保存前会裁成不超过 128px 的正方形。",
+  "choose": "选择图片",
+  "remove": "移除头像",
+  "restore": "恢复真实显示",
+  "preview": "侧栏预览",
+  "previewCollapsed": "侧栏收起时只显示头像。",
+  "signedOut": "登录后才会替换侧栏和账号卡。未登录时仍可编辑这里。",
+  "writeFailed": "没有写上。界面仍是上一份已接受的配置。",
+  "avatarUnsupported": "请使用 PNG、JPEG 或 WebP。已保存的头像保持不变。",
+  "avatarDecode": "这张图片无法读取。已保存的头像保持不变。",
+  "avatarTooLong": "图片太大，无法保存。已保存的头像保持不变。"
+}

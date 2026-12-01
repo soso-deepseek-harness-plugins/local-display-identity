@@ -1,0 +1,3 @@
+- insert:
+    - id: display-identity
+      name: '@local/display-identity'

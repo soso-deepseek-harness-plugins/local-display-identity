@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "title": "Display identity",
+    "description": "Show a local nickname and picture in the sidebar and on the account card."
+  },
+  "nav": "Display identity",
+  "intro": "This device shows the nickname and picture you set here. Platform pages, balance, and sign-in stay unchanged.",
+  "enabled": "Use display identity",
+  "name": "Nickname",
+  "nameInvalid": "Use 1–32 characters without a line break.",
+  "nameRequired": "Enter a nickname before turning this on.",
+  "avatar": "Picture",
+  "avatarHint": "PNG, JPEG, or WebP. It is cropped to a square of at most 128px.",
+  "choose": "Choose picture",
+  "remove": "Remove picture",
+  "restore": "Restore real display",
+  "preview": "Sidebar preview",
+  "previewCollapsed": "The collapsed sidebar shows only the picture.",
+  "signedOut": "Sign in to replace the sidebar and account card. You can edit this section before that.",
+  "writeFailed": "Could not save. The last accepted values are still in use.",
+  "avatarUnsupported": "Use a PNG, JPEG, or WebP image. The saved picture is unchanged.",
+  "avatarDecode": "That picture could not be read. The saved picture is unchanged.",
+  "avatarTooLong": "That picture is too large to save. The saved picture is unchanged."
+}

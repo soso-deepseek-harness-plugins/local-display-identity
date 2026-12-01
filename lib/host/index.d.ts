@@ -1,8 +1,8 @@
 /**
  * Host configuration for the local display identity.
- * The sidebar seam is not in a published harness yet, so package.json omits `engines.dsh`.
- * Until a client that reads `accountDisplayMask` is running, these values save and the
- * sidebar and account card keep the platform profile.
+ * The client paints the signed-in sidebar and account card from these values.
+ * It also publishes `accountDisplayMask` for a host that renders the mask itself.
+ * package.json omits `engines.dsh` because painting does not require a host version.
  */
 import type { Context } from '@deepseek-ai/cordis';
 import z from '@deepseek-ai/schemastery';

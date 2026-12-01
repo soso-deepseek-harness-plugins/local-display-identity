@@ -22,7 +22,7 @@
 
 未登录时侧栏保持未登录外观，设置分区仍可编辑。配置保存在当前 profile 中，修改时不重启插件。禁用或卸载插件后，侧栏和账号卡回到平台资料。
 
-替换侧栏和账号卡需要宿主 `ui-settings-account` 能读取 `accountDisplayMask`。缝还没进所用宿主版本时，设置可以保存，屏幕上的头像和昵称不会变。因此本包没有填写 `engines.dsh`。
+当前页面里，插件直接改已登录的侧栏启动器和账号卡。宿主若另行读取 `accountDisplayMask`，两边用的是同一套昵称和头像。绘制不依赖特定宿主版本，因此本包没有填写 `engines.dsh`。
 
 ## 开发与打包
 
@@ -76,3 +76,17 @@ pnpm dsh plugin --profile <profile> remove @local/display-identity
 ```
 
 改完源码后重新 `pnpm run build`。目录安装重启 Web 或重开 Desktop 即可；用过 `.tgz` 的，需要重新 `pnpm pack` 再 `add`。
+
+## 收录进 dsh-market
+
+目录在 [awesome-dsh-plugin/awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)，一个插件一个 YAML 文件。合并后网站、`index.json` 和 dsh-market 会读到这份目录，通常一天内。`scripts/submit-market.sh` 检查清单、fork、写条目、推送并开 PR。条目是 `data/plugins/soso-deepseek-harness-plugins__local-display-identity.yml`。GitHub 仓库名是 `local-display-identity`，包名是 `@local/display-identity`。
+
+```bash
+./scripts/submit-market.sh --dry-run   # 只检查并打印条目，不碰远端
+./scripts/submit-market.sh             # 正式提交（会先确认）
+./scripts/submit-market.sh -y          # 跳过确认
+```
+
+前置是 `gh auth login`。默认分类是 `identity`，仓库 owner 是 `soso-deepseek-harness-plugins`。脚本会给仓库补 `dsh-plugin` topic。评审看的是 GitHub 上的 `main`：先 `pnpm run build`，把 `lib/` 提交并推送，再跑脚本。
+
+收录要求：`package.json` 声明 `dsh.bundle`，仓库创建满 1 天，带 `dsh-plugin` topic，描述只说功能。图标用 GitHub 托管的 png、jpg、jpeg 或 webp。需要图标时先 `rsvg-convert -w 180 -h 180 icon.svg -o assets/icon-180.png` 并提交，再用 `ICON=https://raw.githubusercontent.com/soso-deepseek-harness-plugins/local-display-identity/main/assets/icon-180.png ./scripts/submit-market.sh`。截图放在仓库根的 `screenshots.json`，列 1–8 个相对路径，市场会自己读。

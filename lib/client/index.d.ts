@@ -31,7 +31,7 @@ interface DisplayClient {
 /** Services this client uses. Settings general declares the section slot. */
 export declare const inject: string[];
 /**
- * Register the section and publish `accountDisplayMask` for the life of this plugin.
+ * Register the section, publish `accountDisplayMask`, and paint the sidebar and account card.
  * @param ctx - browser plugin context.
  */
 export declare function apply(ctx: DisplayClient): void;

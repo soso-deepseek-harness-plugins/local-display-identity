@@ -6,6 +6,7 @@ import { AccountDisplayMask } from '../shared/mask.js'
 import { en, NS, zh } from './copy.js'
 import { DisplayEditor, type DisplayConfig, type DisplayForm } from './editor.js'
 import { DisplayIcon, DisplaySection, SECTION_ID, SECTION_ORDER } from './section.js'
+import { paintAccountSurfaces, watchAccountSurfaces } from './surfaces.js'
 
 interface AccountUiLike {
   getSnapshot(): { view?: { status?: string } }
@@ -33,7 +34,7 @@ interface DisplayClient {
 export const inject = ['slots', 'locale', 'configForms']
 
 /**
- * Register the section and publish `accountDisplayMask` for the life of this plugin.
+ * Register the section, publish `accountDisplayMask`, and paint the sidebar and account card.
  * @param ctx - browser plugin context.
  */
 export function apply(ctx: DisplayClient): void {
@@ -52,6 +53,12 @@ export function apply(ctx: DisplayClient): void {
     sync()
     return unsubscribe
   }, 'display-identity: mask')
+  ctx.effect(() => {
+    const read = () => ({ enabled: mask.enabled, name: mask.name, avatarUrl: mask.avatarUrl })
+    const stop = watchAccountSurfaces(document, read)
+    const unsubscribe = mask.subscribe(() => { paintAccountSurfaces(document, read()) })
+    return () => { unsubscribe(); stop() }
+  }, 'display-identity: surfaces')
   const session = createFlag()
   ctx.inject(['accountUi'], (accountCtx) => {
     const read = () => accountCtx.accountUi?.getSnapshot().view?.status === 'credential-stored'

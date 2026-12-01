@@ -70,6 +70,11 @@ it('publishes the accepted mask and removes it when the plugin stops', () => {
     },
     on: () => () => {},
   }
+  document.body.innerHTML = `
+    <button type="button" data-collapsed="false" data-signed-out="false" aria-label="Account menu">
+      <span><img alt="" src="https://example.test/platform.png"></span>
+      <span>Platform</span>
+    </button>`
   apply(ctx)
   const mask = services.get('accountDisplayMask')
   expect(mask).toBeInstanceOf(AccountDisplayMask)
@@ -77,6 +82,9 @@ it('publishes the accepted mask and removes it when the plugin stops', () => {
   status = 'ready'
   for (const listener of [...listeners]) listener()
   expect(mask).toMatchObject({ enabled: true, name: 'Ada', avatarUrl: 'data:image/png;base64,qq==' })
+  const launcher = document.querySelector('button')!
+  expect(launcher.children[1]!.textContent).toBe('Ada')
+  expect(launcher.querySelector('img[data-display-identity]')!.getAttribute('src')).toBe('data:image/png;base64,qq==')
   expect(registered.map(entry => entry.id)).toEqual(['display-identity', 'display-identity'])
   expect(registered[0]).toMatchObject({ name: 'settings.section', order: -5 })
   expect(registered[1]).toMatchObject({ name: 'settings.section.icon' })
@@ -89,4 +97,6 @@ it('publishes the accepted mask and removes it when the plugin stops', () => {
   expect(injected.inject!().hooks.session.getSnapshot()).toBe(true)
   for (const stop of [...stops].reverse()) stop()
   expect(services.has('accountDisplayMask')).toBe(false)
+  expect(launcher.children[1]!.textContent).toBe('Platform')
+  expect(launcher.querySelector('img[data-display-identity]')).toBeNull()
 })
